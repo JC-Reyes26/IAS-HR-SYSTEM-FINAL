@@ -1,0 +1,504 @@
+@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Lato:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box  ;
+    font-family: var(--poppins);
+}
+:root {
+    --poppins: 'Poppins', sans-serif;
+    --lato: 'Lato', sans-serif;
+    --graytext: #525252;
+    --bluehover: #0ea5e9;
+    --black: #000000;
+    --darkgrey: #808080;
+    --white: #FFFFFF;
+    --darkbluehover: #0284c7;
+    --whitegrayhover: #ebebeb;
+    --grey: #EEE;
+    --hrlinelightgray: #d4d2d2;
+    --red: #DB504A;
+    --light: #F9F9F9;
+    --dark-grey: #c4c4c4;
+    --lightblue: #378ef8;
+    --bg-color: #f4f7fa;
+    --sidebar-bg: #1e293b;
+    --sidebar-hover: #334155;
+    --text-main: #333;
+    --text-light: #64748b;
+    --success: #10b981;
+    --white: #ffffff;
+    --primary: #0ea5e9;
+    --accent: #f59e0b;
+    --red: #DB504A;
+}
+
+
+
+a {
+    text-decoration: none;
+}
+li {
+    list-style: none;
+}
+body {
+    background: var(--grey);
+    overflow-x: hidden;
+}
+
+
+nav {   
+    background: var(--white);
+    width: 300px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 10;
+    transition: .3s ease;
+    overflow-x: hidden;
+}
+nav.hide {
+    width: 80px;
+}
+nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* Logo Section */
+.logo-details {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    background: var(--white);
+}
+
+.brand-content-nav h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -1px;
+}
+
+.brand-content-nav h1 span {
+    color: var(--bluehover);
+}   
+
+nav.hide .brand-content-nav h1 {
+    display: none;
+}
+
+/* Copyrighted and Menu bar*/
+nav  .copyrighted {
+    bottom: 0;
+    width: 300px;
+    position: fixed;
+    text-align: center;
+    border-top: 2px solid var(--hrlinelightgray);
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity 0.3s, width 0.3s ease;
+    background: var(--white);
+}
+nav  .copyrighted p {
+    font-weight: 400;
+    font-size: 13px;
+    margin: 20px;
+    color: var(--darkgrey);
+}
+nav.hide .copyrighted {
+    opacity: 0;
+    width: 0;
+    margin-right: 0;
+}
+nav .bx-menu {
+    font-size: 35px;
+    color: var(--black);
+    cursor: pointer;
+    margin: 10px 10px 0 250px;
+    z-index: 101;
+    background-color: var(--white);
+    position: fixed;
+    transition: 0.3s ease;
+    box-shadow: inset 0 0 13px rgba(0, 0, 0, 0.08);
+    border: 2px solid #e3e3e3;
+    top: 0;
+}
+
+nav.hide .bx-menu {
+    margin: 10px 10px 0 31px;
+}
+nav .bx-menu:hover {
+    background: var(--whitegrayhover);
+}
+
+
+
+/* Side Menu links*/
+nav ul {
+    width: 100%;
+    margin-top: 50px;
+}
+
+nav ul li {
+    height: 48px;
+    background: transparent;
+    margin: 21px 9px 21px 9px;
+    border-radius: 5px;
+}
+nav ul li a {
+    width: 100%;
+    height: 100%;
+    color: var(--graytext);
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow-x: hidden;
+    padding-left: 17px;
+
+}
+nav ul li i {
+    min-width: calc(60px - ((4px + 6px) * 2));
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+    font-size: 24px;
+}
+nav ul li a:hover {
+    background-color: var(--whitegrayhover);
+}
+nav ul li.active a {
+    color: var(--white);
+    background-color: var(--bluehover);
+}
+nav ul li.active a:hover {
+    color: var(--whitegrayhover);
+    background-color: var(--darkbluehover);
+}
+
+
+
+.content {
+    position: relative;
+    width:  calc(100% - 300px);
+    left: 300px;
+    transition: .3s ease;
+}
+nav.hide ~ .content {
+    width: calc(100% - 80px);
+    left: 80px;
+}
+
+
+
+.header {
+    height: 70px;
+    background: var(--white);
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Notification and time */
+.header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.header a {
+    color: var(--graytext);
+}
+.header .notification {
+    font-size: 25px;
+    position: relative;
+
+}
+.header .num {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--light);
+    background: var(--red);
+    color: var(--light);
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header .time {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--graytext);
+}
+
+
+/* Logout */
+.user-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    padding: 5px 5px 5px 20px; 
+    border-radius: 50px;
+    border: 1px solid var(--hrlinelightgray);
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.user-pill:hover {
+    background: var(--whitegrayhover);
+    border-color: var(--bluehover);
+}
+
+.pill-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+}
+
+.pill-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--white);
+}
+
+.pill-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- DROPDOWN DESIGN --- */
+.profile-link {
+    position: absolute;
+    top: 120%;
+    right: 0;
+    width: 220px;
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 15px 0;
+    display: none;
+    z-index: 1000;
+}
+
+.profile-link.open {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+.dropdown-header {
+    padding: 0 20px 10px 20px;
+}
+
+.d-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.d-role {
+    font-size: 13px;
+    color: var(--text-light);
+    margin: 2px 0 0 0;
+}
+
+.profile-link hr {
+    border: 0;
+    border-top: 1px solid var(--hrlinelightgray);
+    margin: 10px 0;
+}
+
+.logout-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    color: var(--red) !important;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.logout-link:hover {
+    background: #fff5f5;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Styling para sa Initials Avatar sa Header */
+.initials-avatar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 50%;
+}
+
+main {
+    margin: 20px 37px; 
+}
+
+main header {
+    background: var(--white); 
+    padding: 20px 30px; 
+    align-items: center; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+main header h2 {
+    font-size: 24px;
+    font-weight: 700;
+}
+main header p {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 30px;
+    padding: 30px;
+    flex-wrap: wrap; /* Para mag-stack sa mobile */
+}
+
+.payslip-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr; 
+    gap: 25px;
+    align-items: stretch; 
+    height: calc(100vh - 200px); 
+    width: 100%;
+}
+
+.payslip-list {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid var(--hrlinelightgray);
+    overflow-y: auto; 
+    display: flex;
+    flex-direction: column;
+}
+
+.payslip-list h4 {
+    margin-bottom: 20px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 10px;
+}
+
+.payslip-item {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1.5px solid transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.payslip-item:hover {
+    background: var(--white);
+    border-color: var(--bluehover);
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.payslip-item.active {
+    background: #f0f9ff;
+    border-color: var(--bluehover);
+    box-shadow: inset 4px 0 0 var(--bluehover);
+}
+
+.payslip-date { 
+    font-weight: 700; 
+    color: var(--text-main); 
+    font-size: 15px; 
+    display: block; 
+}
+.payslip-ref { 
+    font-size: 12px; 
+    color: var(--text-light); 
+}
+.payslip-amount { 
+    color: var(--success); 
+    font-weight: 800; 
+    font-size: 16px; 
+}
+
+.payslip-view {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid var(--hrlinelightgray);
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.payslip-list::-webkit-scrollbar, .payslip-view::-webkit-scrollbar {
+    width: 6px;
+}
+.payslip-list::-webkit-scrollbar-thumb, .payslip-view::-webkit-scrollbar-thumb {
+    background: var(--darkbluehover);
+    border-radius: 10px;
+}
+
+@media print {
+    nav, .header, .payslip-list, header, .no-print, .bx-menu {
+        display: none !important;
+    }
+
+    .content, main, .payslip-grid {
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .payslip-view {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .payslip-card-inner {
+        border: 1px solid #eee !important;
+        padding: 20px !important;
+    }
+}

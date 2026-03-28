@@ -1,0 +1,157 @@
+:root {
+--bg-gradient: linear-gradient(135deg, #fda4af 0%, #ffffff 50%, #38bdf8 100%);
+--primary-blue: #0ea5e9;    
+--primary-hover: #0284c7;   
+--text-main: #1e293b;       
+--text-light: #64748b;
+--white: #ffffff;
+--border: #e2e8f0;
+}
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .page-wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 1100px;
+            padding: 40px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 80px;
+        }
+
+        /* --- LOGIN CARD --- */
+        .login-container {
+            background: var(--white);
+            width: 440px;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--white);
+        }
+
+        .login-container h2 { 
+            color: var(--text-main); 
+            font-size: 30px; 
+            font-weight: 800; 
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .login-container p { 
+            color: var(--text-light); 
+            font-size: 14px; 
+            margin-bottom: 35px; 
+        }
+
+      
+        .form-group { 
+            margin-bottom: 22px; 
+        }
+        .form-group label { 
+            display: block; 
+            font-size: 13px; 
+            font-weight: 700; 
+            color: var(--text-main); 
+            margin-bottom: 8px; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+       .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Kaliwang Icon (User/Shield) */
+        .input-wrapper i:first-child {
+            position: absolute;
+            left: 16px;
+            color: var(--text-light);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Ang mismong Password Input - CRUCIAL FIX */
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 45px 14px 48px !important; 
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            color: var(--text-main); 
+            background: #ffffff !important;
+            outline: none;
+            z-index: 1; 
+        }
+
+        /* Eye Toggle Icon - CRUCIAL FIX */
+        #togglePassword {
+            position: absolute;
+            right: 15px;
+            z-index: 100;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 10px;
+        }
+
+    
+        .btn-login {
+            width: 100%;
+            background-color: var(--primary-blue); 
+            color: var(--white);
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- FLOATING BRANDING --- */
+        .brand-content { flex: 1; }
+        .brand-content h1 {
+            font-size: 58px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .brand-content h1 span { color: var(--primary-blue); }
+        .brand-content p {
+            font-size: 18px;
+            color: var(--text-light);
+            line-height: 1.6;
+            max-width: 440px;
+        }
+
+        @media (max-width: 960px) {
+            .page-wrapper { flex-direction: column-reverse; text-align: center; gap: 40px; }
+            .login-container { width: 100%; max-width: 440px; }
+            .brand-content h1 { font-size: 42px; }
+        }
+
